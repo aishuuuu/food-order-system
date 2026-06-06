@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>My Orders</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f4f4f4;
+    padding:30px;
+}
+
+h1{
+    text-align:center;
+}
+
+.order{
+    background:white;
+    max-width:700px;
+    margin:15px auto;
+    padding:20px;
+    border-radius:10px;
+}
+
+.status{
+    color:green;
+    font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>My Orders</h1>
+
+<div id="orders"></div>
+
+<script>
+
+fetch('/api/orders/user/1')
+.then(res => res.json())
+.then(data => {
+
+    let html = '';
+
+    data.forEach(order => {
+
+        html += `
+        <div class="order">
+
+            <h3>Order #${order.id}</h3>
+
+            <p>Total: ₹${order.total_amount}</p>
+
+            <p class="status">
+                ${order.status}
+            </p>
+
+            <p>
+                ${order.created_at}
+            </p>
+
+        </div>
+        `;
+    });
+
+    document.getElementById('orders')
+        .innerHTML = html;
+});
+
+</script>
+
+</body>
+</html>

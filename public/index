@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Order System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>🍔 Restaurant Food Ordering System</h1>
+
+    <div class="menu">
+        <div class="item">
+            <h3>Burger</h3>
+            <p>$5</p>
+            <button onclick="addToCart('Burger',5)">Add to Cart</button>
+        </div>
+
+        <div class="item">
+            <h3>Pizza</h3>
+            <p>$8</p>
+            <button onclick="addToCart('Pizza',8)">Add to Cart</button>
+        </div>
+
+        <div class="item">
+            <h3>Pasta</h3>
+            <p>$7</p>
+            <button onclick="addToCart('Pasta',7)">Add to Cart</button>
+        </div>
+    </div>
+
+    <h2>Cart</h2>
+    <ul id="cart"></ul>
+
+    <h3>Total: $<span id="total">0</span></h3>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

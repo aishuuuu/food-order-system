@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Manage Foods</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f4f7fc;
+    padding:30px;
+}
+
+h1{
+    text-align:center;
+}
+
+.form{
+    max-width:500px;
+    margin:auto;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+}
+
+input,textarea{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+}
+
+button{
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    cursor:pointer;
+}
+
+.food{
+    background:white;
+    margin:15px auto;
+    max-width:700px;
+    padding:20px;
+    border-radius:10px;
+}
+
+.food img{
+    width:120px;
+    border-radius:10px;
+}
+
+.delete-btn{
+    background:red;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Food Management</h1>
+
+<div class="form">
+
+<input id="name" placeholder="Food Name">
+
+<textarea
+id="description"
+placeholder="Description">
+</textarea>
+
+<input
+id="price"
+type="number"
+placeholder="Price">
+
+<input
+id="image"
+placeholder="Image URL">
+
+<button onclick="addFood()">
+Add Food
+</button>
+
+</div>
+
+<hr>
+
+<div id="foods"></div>
+
+<script>
+
+loadFoods();
+
+function loadFoods(){
+
+fetch('/api/foods')
+.then(res=>res.json())
+.then(data=>{
+
+let html='';
+
+data.forEach(food=>{
+
+html += `
+<div class="food">
+
+<img src="${food.image}">
+
+<h3>${food.name}</h3>
+
+<p>${food.description}</p>
+
+<p>₹${food.price}</p>
+
+<button
+class="delete-btn"
+onclick="deleteFood(${food.id})">
+Delete
+</button>
+
+</div>
+`;
+
+});
+
+document.getElementById('foods').innerHTML = html;
+
+});
+
+}
+
+async function addFood(){
+
+const name =
+document.getElementById('name').value;
+
+const description =
+document.getElementById('description').value;
+
+const price =
+document.getElementById('price').value;
+
+const image =
+document.getElementById('image').value;
+
+await fetch('/api/foods',{
+
+method:'POST',
+
+headers:{
+'Content-Type':'application/json'
+},
+
+body:JSON.stringify({
+name,
+description,
+price,
+image
+})
+
+});
+
+alert('Food Added');
+
+location.reload();
+
+}
+
+async function deleteFood(id){
+
+await fetch('/api/foods/'+id,{
+
+method:'DELETE'
+
+});
+
+alert('Food Deleted');
+
+location.reload();
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Menu</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+.menu-container{
+    padding:40px;
+}
+
+.food-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.food-card{
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+
+.food-card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.food-content{
+    padding:20px;
+}
+
+.food-content h3{
+    margin-bottom:10px;
+}
+
+.food-content p{
+    margin-bottom:10px;
+}
+
+.price{
+    font-size:20px;
+    font-weight:bold;
+    color:#ff5722;
+}
+
+.add-btn{
+    margin-top:15px;
+    width:100%;
+    border:none;
+    background:#ff5722;
+    color:white;
+    padding:12px;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+FoodHub
+</div>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="menu.html">Menu</a>
+<a href="cart.html">Cart</a>
+</nav>
+
+</header>
+
+<section class="menu-container">
+
+<h1>Our Menu</h1>
+
+<br>
+
+<div class="food-grid" id="foodGrid">
+
+</div>
+
+</section>
+
+<script src="menu.js"></script>
+
+</body>
+</html>
